@@ -5,12 +5,14 @@
 //   linea, ayuda       una frase más y, si hace falta, un truco, trampa o ejemplo
 //   chuleta            la respuesta en una línea
 //   opciones           las 4 del test: LA CORRECTA ES SIEMPRE LA PRIMERA (se barajan solas)
+//   extra              otras opciones falsas: en cada test salen 3 de las 4 falsas, distintas cada vez
 //   enunciadoTest      enunciado para el test, si el original no sirve como tipo test
 //   fuente, aviso      dónde se ve y, si hay dudas, cuál
 window.CUESTIONARIO = {
 id: "cuestionario-1",
 titulo: "Cuestionario 1",
 subtitulo: "18 de diciembre. 40 preguntas, 90 minutos.",
+fecha: "2026-12-18",
 examen: { preguntas: 40, minutos: 90 },
 // nombre, primera pregunta, última pregunta
 bloques: [
@@ -61,6 +63,7 @@ preguntas: [
     ayuda: ["La trampa", "No es por velocidad: Python puro es lento. Lo rápido son sus librerías."],
     chuleta: "Fácil, con librerías y comunidad",
     opciones: ["Por su sintaxis sencilla y sus muchas librerías", "Porque es el lenguaje que se ejecuta más rápido", "Porque es el único que puede usar tarjetas gráficas", "Porque obliga a declarar el tipo de cada variable"],
+    extra: ["Porque está compilado y no necesita intérprete"],
     fuente: "S3"
   },
   {
@@ -71,6 +74,7 @@ preguntas: [
     linea: "Evita que las versiones de un proyecto rompan otro.",
     chuleta: "Librerías aisladas por proyecto",
     opciones: ["Un entorno aislado con los paquetes de un proyecto", "Una máquina virtual con su propio sistema operativo", "Un editor pensado para escribir código en Python", "Una copia de seguridad del proyecto en la nube"],
+    extra: ["Una carpeta compartida para trabajar en equipo"],
     fuente: "S3"
   },
   {
@@ -82,6 +86,7 @@ preguntas: [
     ayuda: ["Ejemplo de clase", "pip freeze > requirements.txt la crea; pip install -r requirements.txt la instala."],
     chuleta: "Lista de librerías con versión fija: reproducible",
     opciones: ["Lista las librerías; fijar versiones lo hace reproducible", "Guarda el código; fijar versiones lo hace más rápido", "Crea el entorno virtual; fijar versiones ahorra espacio", "Instala Python; fijar versiones evita tener que actualizar"],
+    extra: ["Lista los errores del código; fijar versiones los depura"],
     fuente: "S3"
   },
   {
@@ -91,6 +96,7 @@ preguntas: [
     partes: [["Global", "para todo el ordenador"], ["Venv", "solo para ese proyecto"]],
     chuleta: "Global: todo el ordenador. Venv: un proyecto",
     opciones: ["Global afecta a todo el sistema; el venv, a un proyecto", "Global afecta a un proyecto; el venv, a todo el sistema", "Global necesita permisos; el venv, conexión a internet", "No hay diferencia: se guardan en la misma carpeta"],
+    extra: ["Global solo funciona en Windows; el venv, en cualquier sistema"],
     fuente: "S3"
   },
   {
@@ -102,6 +108,7 @@ preguntas: [
     ayuda: ["Truco", "\"2\" + 2 da error: fuerte. x = 5 y luego x = \"hola\" funciona: dinámico."],
     chuleta: "Fuerte y dinámico",
     opciones: ["Fuerte y dinámico", "Débil y dinámico", "Fuerte y estático", "Débil y estático"],
+    extra: ["Ni fuerte ni débil: Python no usa tipos de datos"],
     fuente: "S4"
   },
   {
@@ -112,6 +119,7 @@ preguntas: [
     chuleta: "Cambia / no cambia / clave-valor / sin repetidos",
     enunciadoTest: "¿Cuál de estas frases es correcta?",
     opciones: ["La tupla guarda datos ordenados que no cambian", "La lista guarda datos que no se pueden modificar", "El conjunto guarda datos que se pueden repetir", "El diccionario guarda datos sin clave, por posición"],
+    extra: ["El conjunto guarda datos ordenados por su posición"],
     fuente: "S4"
   },
   {
@@ -123,6 +131,7 @@ preguntas: [
     ayuda: ["Ejemplo de clase", "[x**2 for x in range(1, 6)] da [1, 4, 9, 16, 25]."],
     chuleta: "Crear una lista en una línea",
     opciones: ["Crear una lista en una línea; es más breve y legible", "Ordenar una lista en una línea; gasta menos memoria", "Guardar una lista en disco; ocupa menos espacio", "Convertir una lista en tupla; impide modificarla"],
+    extra: ["Comprobar una lista en una línea; evita errores de tipo"],
     fuente: "S4"
   },
   {
@@ -134,6 +143,7 @@ preguntas: [
     ayuda: ["Truco", "Para comparar decimales, math.isclose(a, b)."],
     chuleta: "Los decimales se guardan en binario, sin ser exactos",
     opciones: ["Porque los decimales se guardan en binario y se redondean", "Porque Python suma primero las partes enteras", "Porque Python trata 0.1 y 0.2 como si fueran texto", "Porque es un fallo de Python que no tienen otros lenguajes"],
+    extra: ["Porque Python limita los decimales a un solo dígito"],
     fuente: "S4"
   },
   {
@@ -144,6 +154,7 @@ preguntas: [
     ayuda: ["Ejemplo", "a = [1] y b = [1]: a == b es True, pero a is b es False."],
     chuleta: "==: mismo valor. is: mismo objeto",
     opciones: ["== compara el valor; is, si es el mismo objeto", "== compara si es el mismo objeto; is, el valor", "== sirve para números; is, para textos", "Son equivalentes: is es la forma moderna"],
+    extra: ["== compara el tipo de dato; is compara la longitud"],
     fuente: "S4"
   },
   {
@@ -154,6 +165,7 @@ preguntas: [
     linea: "Todo el equipo trabaja igual. Se acabó el \"en mi ordenador funciona\".",
     chuleta: "Entorno en Docker, igual para todos",
     opciones: ["Un entorno en Docker que funciona igual para todos", "Un servidor en la nube donde se publica la aplicación", "Una extensión que corrige el código automáticamente", "Un contenedor que guarda los datos en producción"],
+    extra: ["Un contenedor de datos para guardar copias de seguridad"],
     fuente: "S5"
   },
   {
@@ -164,6 +176,7 @@ preguntas: [
     linea: "La imagen, las extensiones de VS Code, los puertos y los comandos al crearlo.",
     chuleta: "Imagen, extensiones, puertos y comandos",
     opciones: ["La imagen, las extensiones, los puertos y los comandos", "El código fuente de la aplicación y sus pruebas", "Los usuarios y las contraseñas de la base de datos", "El historial de cambios y las ramas del proyecto"],
+    extra: ["Solo la lista de librerías, igual que requirements.txt"],
     fuente: "S5"
   },
   {
@@ -175,6 +188,7 @@ preguntas: [
     ayuda: ["La trampa", "No obligan: si pasas otro tipo, Python lo ejecuta igual."],
     chuleta: "Indican el tipo, pero no obligan",
     opciones: ["Indican el tipo esperado, pero no obligan al ejecutar", "Obligan a usar ese tipo o el programa se detiene", "Convierten los datos al tipo que se ha indicado", "Reservan memoria y hacen más rápido el programa"],
+    extra: ["Detectan los errores de sintaxis antes de ejecutar"],
     fuente: "S5"
   },
   {
@@ -186,6 +200,7 @@ preguntas: [
     ayuda: ["Ejemplo de clase", "4 espacios, snake_case para funciones y CapWords para clases."],
     chuleta: "Guía de estilo: código legible",
     opciones: ["La guía de estilo oficial; hace legible el código", "El gestor de paquetes oficial; instala librerías", "La octava versión de Python; añade los tipos", "El sistema de errores; evita que falle el programa"],
+    extra: ["El estándar para publicar paquetes en PyPI"],
     fuente: "S5"
   },
   {
@@ -196,6 +211,7 @@ preguntas: [
     linea: "Se llama vectorización: no hay bucles de Python.",
     chuleta: "Vectorización en C, sin bucles",
     opciones: ["Opera con arrays enteros en C, sin bucles de Python", "Usa siempre la tarjeta gráfica para hacer los cálculos", "Guarda los números como texto para ahorrar memoria", "Redondea los decimales para hacer menos cálculos"],
+    extra: ["Compila el programa Python entero antes de ejecutarlo"],
     fuente: "Ampliación"
   },
   {
@@ -207,6 +223,7 @@ preguntas: [
     ayuda: ["Truco", "Una columna suelta es una Series."],
     chuleta: "Tabla de filas y columnas",
     opciones: ["Una tabla de filas y columnas para analizar datos", "Una lista de números que son todos del mismo tipo", "Un gráfico interactivo para visualizar los datos", "Una base de datos instalada en un servidor"],
+    extra: ["Un tipo de dato que solo puede guardar texto"],
     fuente: "Ampliación"
   },
   {
@@ -218,6 +235,7 @@ preguntas: [
     ayuda: ["Ejemplo de clase", "El peso medio de los pingüinos de cada especie."],
     chuleta: "Divide, aplica y combina",
     opciones: ["Agrupa filas y calcula algo para cada grupo", "Ordena las filas de menor a mayor valor", "Une dos tablas por una columna en común", "Elimina las filas repetidas de la tabla"],
+    extra: ["Cambia el nombre de las columnas de la tabla"],
     fuente: "Ampliación"
   },
   {
@@ -228,6 +246,7 @@ preguntas: [
     linea: "Preparas los datos, separas train y test, entrenas, predices y mides.",
     chuleta: "Preparar, dividir, fit, predict, evaluar",
     opciones: ["Preparar, dividir, entrenar, predecir y evaluar", "Entrenar, dividir, evaluar, preparar y predecir", "Predecir, entrenar, dividir, preparar y evaluar", "Evaluar, preparar, predecir, dividir y entrenar"],
+    extra: ["Dividir, preparar, evaluar, entrenar y predecir"],
     fuente: "Ampliación"
   },
   {
@@ -239,6 +258,7 @@ preguntas: [
     ayuda: ["Ejemplo de clase", "Un coche autónomo: ve con cámaras, decide y frena."],
     chuleta: "Percibe, razona y actúa",
     opciones: ["Percepción, razonamiento y acción", "Entrada, almacenamiento y copia", "Diseño, programación y pruebas", "Recogida, limpieza y visualización"],
+    extra: ["Memoria, almacenamiento y cálculo"],
     fuente: "S2"
   },
   {
@@ -249,6 +269,7 @@ preguntas: [
     ayuda: ["La trampa", "Toda la IA actual es débil, incluido ChatGPT."],
     chuleta: "Débil: una tarea. Fuerte: cualquiera (no existe)",
     opciones: ["La débil hace una tarea concreta; la fuerte haría cualquiera", "La débil funciona con reglas; la fuerte, con redes neuronales", "La débil usa pocos datos; la fuerte usa muchos más", "La débil trabaja sin conexión; la fuerte, con internet"],
+    extra: ["La débil es la que falla más; la fuerte se equivoca menos"],
     fuente: "S2"
   },
   {
@@ -259,6 +280,7 @@ preguntas: [
     ayuda: ["Ejemplo de clase", "Deep Blue es reactiva; un coche autónomo, de memoria limitada. Las otras dos no existen."],
     chuleta: "Reactiva, memoria limitada, teoría de la mente, autoconciencia",
     opciones: ["Reactiva, memoria limitada, teoría de la mente y autoconciencia", "Supervisada, no supervisada, por refuerzo y autosupervisada", "Débil, general, fuerte y superinteligencia artificial", "Simbólica, conexionista, evolutiva y probabilística"],
+    extra: ["Simple, compuesta, distribuida y cuántica"],
     fuente: "S2"
   },
   {
@@ -270,6 +292,7 @@ preguntas: [
     ayuda: ["La trampa", "1950 es el test de Turing."],
     chuleta: "1956, Dartmouth",
     opciones: ["1956, en la conferencia de Dartmouth", "1950, con el test de Turing", "1997, con Deep Blue contra Kaspárov", "1943, con la primera neurona artificial"],
+    extra: ["1966, con el chatbot ELIZA"],
     fuente: "S2"
   },
   {
@@ -281,6 +304,7 @@ preguntas: [
     ayuda: ["La trampa", "Todo ML es IA, pero no toda IA es ML: un sistema de reglas no aprende."],
     chuleta: "IA contiene ML, y ML contiene DL",
     opciones: ["El DL está dentro del ML, y el ML dentro de la IA", "La IA está dentro del ML, y el ML dentro del DL", "El ML está dentro del DL, y el DL dentro de la IA", "Son tres campos distintos, sin relación entre ellos"],
+    extra: ["La IA y el DL son lo mismo; el ML es otro campo"],
     fuente: "S2"
   },
   {
@@ -292,6 +316,7 @@ preguntas: [
     ayuda: ["Ejemplo de clase", "Un filtro de spam entrenado con correos ya marcados."],
     chuleta: "Supervisado",
     opciones: ["Supervisado", "No supervisado", "Por refuerzo", "Autosupervisado"],
+    extra: ["Por clustering"],
     fuente: "S2"
   },
   {
@@ -302,6 +327,7 @@ preguntas: [
     ayuda: ["Ejemplo de clase", "Predictivo: el riesgo de un pago. Generativo: ChatGPT redactando un correo."],
     chuleta: "Predictivo estima. Generativo crea",
     opciones: ["El predictivo estima un resultado; el generativo crea contenido", "El predictivo crea contenido; el generativo estima un resultado", "El predictivo trabaja con texto; el generativo, con números", "El predictivo no necesita datos; el generativo, muchos"],
+    extra: ["El predictivo usa reglas; el generativo, bases de datos"],
     fuente: "S2"
   },
   {
@@ -313,6 +339,7 @@ preguntas: [
     ayuda: ["La trampa", "La precisión del modelo no es un KPI de negocio. El coste o el tiempo, sí."],
     chuleta: "Indicador clave de rendimiento: antes y después",
     opciones: ["Indicador clave de rendimiento; mide si un proceso mejora", "Proceso interno clave; describe cómo trabaja la empresa", "Índice de precisión del modelo; mide cuánto acierta", "Plan de inversión; calcula cuánto cuesta un proyecto"],
+    extra: ["Kit de producción interna; reúne las herramientas de la fábrica"],
     fuente: "S2"
   },
   {
@@ -322,6 +349,7 @@ preguntas: [
     partes: [["Dato", "suelto: 37 ºC"], ["Información", "con contexto: su temperatura es 37 ºC"], ["Conocimiento", "la regla: más de 37 es fiebre"], ["Sabiduría", "el criterio: qué hacer y por qué"]],
     chuleta: "Dato, información, conocimiento, sabiduría",
     opciones: ["Dato, información, conocimiento, sabiduría", "Información, dato, sabiduría, conocimiento", "Dato, conocimiento, información, sabiduría", "Sabiduría, conocimiento, información, dato"],
+    extra: ["Dato, información, sabiduría, conocimiento"],
     fuente: "S9"
   },
   {
@@ -333,6 +361,7 @@ preguntas: [
     chuleta: "Reglas, hechos y motor de inferencia",
     enunciadoTest: "¿Cuáles son los tres componentes principales de un sistema experto?",
     opciones: ["Base de conocimiento, memoria de trabajo y motor de inferencia", "Base de datos, interfaz gráfica y red neuronal entrenada", "Datos de entrenamiento, datos de test y modelo predictivo", "Sensores de entrada, controlador central y actuadores"],
+    extra: ["Base de datos, entrenador y motor de búsqueda"],
     fuente: "S9"
   },
   {
@@ -344,6 +373,7 @@ preguntas: [
     ayuda: ["Truco", "Ponens pone, tollens tumba."],
     chuleta: "Modus ponens",
     opciones: ["Modus ponens", "Modus tollens", "Encadenamiento hacia atrás", "Afirmación del consecuente"],
+    extra: ["Silogismo hipotético"],
     explicacion: "Afirma A y concluye B. El tollens niega B y concluye que A es falso.",
     fuente: "S9"
   },
@@ -355,6 +385,7 @@ preguntas: [
     ayuda: ["Ejemplo de clase", "Atrás es como MYCIN: piensa en una enfermedad y busca los síntomas que la confirman."],
     chuleta: "Delante: de hechos a conclusión. Atrás: al revés",
     opciones: ["Delante parte de los hechos; atrás, de una meta", "Delante parte de una meta; atrás, de los hechos", "Delante usa reglas; atrás, redes neuronales", "Delante busca errores; atrás, los corrige"],
+    extra: ["Delante recorre las reglas de arriba abajo; atrás, de abajo arriba"],
     fuente: "S9"
   },
   {
@@ -366,6 +397,7 @@ preguntas: [
     ayuda: ["Ejemplo de clase", "MYCIN: fiebre (0,6) y rigidez de nuca (0,4) juntas dan más confianza que por separado."],
     chuleta: "Cuánto te fías: resuelven la incertidumbre",
     opciones: ["Miden la confianza en una regla; resuelven la incertidumbre", "Miden la velocidad de una regla; resuelven la lentitud", "Miden la prioridad de una regla; resuelven los empates", "Miden los fallos de una regla; resuelven el sobreajuste"],
+    extra: ["Miden el tamaño de la base de conocimiento; resuelven la memoria"],
     fuente: "S9"
   },
   {
@@ -376,6 +408,7 @@ preguntas: [
     linea: "Si encajan varias, gana la del número más alto.",
     chuleta: "Prioridad: qué regla va primero",
     opciones: ["La prioridad: qué regla se ejecuta antes", "La certeza: cuánto te fías de la regla", "El tamaño: cuántos hechos necesita la regla", "El límite: cuántas veces se repite la regla"],
+    extra: ["La visibilidad: si el usuario puede ver la regla"],
     fuente: "S9"
   },
   {
@@ -386,6 +419,7 @@ preguntas: [
     linea: "Recuerda lo ya comprobado en vez de mirar todas las reglas otra vez. Gasta memoria y gana velocidad.",
     chuleta: "Solo evalúa lo que cambia: rapidez",
     opciones: ["Un algoritmo que evita reevaluar todo; da velocidad", "Un algoritmo que entrena redes neuronales; da precisión", "Un lenguaje para escribir reglas; da claridad", "Un formato para guardar hechos; ahorra memoria"],
+    extra: ["Un algoritmo que ordena las reglas por prioridad; da orden"],
     fuente: "S9"
   },
   {
@@ -397,6 +431,7 @@ preguntas: [
     ayuda: ["Ejemplo de clase", "Drools o IBM ODM."],
     chuleta: "Reglas fuera del código",
     opciones: ["Gestiona reglas fuera del código; se cambian sin reprogramar", "Genera el código de la aplicación; evita escribirlo a mano", "Entrena modelos a partir de reglas; evita el sobreajuste", "Guarda los datos de los clientes; evita los duplicados"],
+    extra: ["Traduce reglas de un idioma a otro; evita errores"],
     fuente: "S14"
   },
   {
@@ -408,6 +443,7 @@ preguntas: [
     chuleta: "Hit policy: qué hacer si encajan varias filas",
     enunciadoTest: "En una tabla de decisión, ¿qué aporta la hit policy?",
     opciones: ["Indica qué hacer si encajan varias filas", "Indica cuántas columnas tiene la tabla", "Indica quién puede modificar la tabla", "Indica qué filas se ejecutan más rápido"],
+    extra: ["Indica el nombre de cada regla de la tabla"],
     fuente: "S14"
   },
   {
@@ -418,6 +454,7 @@ preguntas: [
     linea: "Lo estandariza el OMG.",
     chuleta: "Decision Model and Notation, del OMG",
     opciones: ["Decision Model and Notation, del OMG", "Data Management Network, de la ISO", "Decision Making Node, del W3C", "Digital Modeling Notation, del IEEE"],
+    extra: ["Decision Model and Notation, de la ISO"],
     fuente: "S14"
   },
   {
@@ -429,6 +466,7 @@ preguntas: [
     ayuda: ["La trampa", "experta usa decoradores de Python, no texto."],
     chuleta: "rule-engine",
     opciones: ["rule-engine", "experta", "imodels", "scikit-learn"],
+    extra: ["pandas"],
     fuente: "S14"
   },
   {
@@ -439,6 +477,7 @@ preguntas: [
     linea: "Hueco: un caso sin regla. Solape: un caso con dos reglas.",
     chuleta: "Huecos y solapes",
     opciones: ["Huecos y solapes entre las reglas", "Errores de sintaxis y faltas de ortografía", "Reglas lentas y reglas que gastan memoria", "Datos nulos y registros duplicados en la tabla"],
+    extra: ["Qué parte del código está cubierta por pruebas"],
     fuente: "S14"
   },
   {
@@ -449,6 +488,7 @@ preguntas: [
     linea: "Tres condiciones fijas se resuelven con un if/else, que es mucho más rápido.",
     chuleta: "Pocas reglas fijas: un if/else",
     opciones: ["Con pocas reglas fijas: basta un if/else", "Con muchas reglas que cambian a menudo", "Cuando las reglas las gestiona negocio", "Cuando hay que explicar cada decisión"],
+    extra: ["Cuando hay que cambiar las reglas sin reprogramar"],
     fuente: "S14"
   },
   {
@@ -460,6 +500,7 @@ preguntas: [
     ayuda: ["Ejemplo de clase", "Con 4.000 pagos de Pagarium descubrió sola la regla oculta para rechazarlos."],
     chuleta: "Reglas legibles sacadas de los datos",
     opciones: ["Saca reglas legibles de los datos; se entiende", "Genera datos nuevos; necesita menos entrenamiento", "Dibuja gráficos de los datos; es mucho más visual", "Comprime redes neuronales; es siempre más preciso"],
+    extra: ["Mejora un modelo con reglas hechas a mano; sale más barato"],
     fuente: "S18"
   },
   {
@@ -471,6 +512,7 @@ preguntas: [
     ayuda: ["Ejemplo de clase", "\"Transferir 5000 EUR\": bloqueado por pasar de 1000."],
     chuleta: "Reglas que validan al LLM antes de actuar",
     opciones: ["Reglas que validan lo que propone antes de ejecutarlo", "Un modelo más grande que mejora sus respuestas", "Un límite de palabras para cada una de sus respuestas", "Una copia de seguridad de todas sus conversaciones"],
+    extra: ["Un filtro que borra los datos personales del entrenamiento"],
     fuente: "S18"
   },
   {
@@ -481,6 +523,7 @@ preguntas: [
     linea: "Juntos: menos alucinaciones y decisiones que se pueden explicar.",
     chuleta: "Redes neuronales + reglas",
     opciones: ["Uno que combina redes neuronales con reglas", "Uno que combina varias redes neuronales", "Uno que combina sensores con actuadores", "Uno que combina lógica con bases de datos"],
+    extra: ["Uno que combina sensores y reglas"],
     fuente: "S18"
   },
   {
@@ -492,6 +535,7 @@ preguntas: [
     ayuda: ["Ejemplo de clase", "Decidir si te dan un crédito es alto riesgo."],
     chuleta: "Exige explicar y supervisar según el riesgo",
     opciones: ["Porque exige transparencia y supervisión según el riesgo", "Porque prohíbe cualquier tipo de decisión automatizada", "Porque obliga a usar sistemas de reglas en lugar de IA", "Porque solo afecta a las administraciones públicas"],
+    extra: ["Porque solo regula las decisiones de las redes neuronales"],
     fuente: "S18"
   },
   {
@@ -502,6 +546,7 @@ preguntas: [
     linea: "Multifuncional y controlado automáticamente.",
     chuleta: "Manipulador reprogramable de 3 o más ejes",
     opciones: ["Un manipulador automático, reprogramable, de tres o más ejes", "Cualquier máquina eléctrica con un motor y un interruptor", "Un programa con IA capaz de conversar con personas", "Una máquina con forma humana, de dos brazos y dos piernas"],
+    extra: ["Un programa que automatiza tareas repetitivas en un ordenador"],
     fuente: "S19"
   },
   {
@@ -512,6 +557,7 @@ preguntas: [
     ayuda: ["La trampa", "La difícil es la IK: puede tener varias soluciones o ninguna."],
     chuleta: "FK: ángulos a posición. IK: posición a ángulos",
     opciones: ["FK va de ángulos a posición; IK, de posición a ángulos", "FK va de posición a ángulos; IK, de ángulos a posición", "FK calcula las fuerzas; IK calcula las velocidades", "FK puede dar varias soluciones; IK da siempre una"],
+    extra: ["FK calcula la velocidad; IK, la aceleración"],
     fuente: "S19"
   },
   {
@@ -523,6 +569,7 @@ preguntas: [
     ayuda: ["Ejemplo de clase", "El brazo totalmente estirado."],
     chuleta: "Pierde un grado de libertad: vibra o se para",
     opciones: ["Postura en la que pierde un movimiento; vibra o se para", "Punto en el que alcanza su máxima velocidad; gasta más", "Fallo de uno de los sensores; obliga a recalibrarlo", "Posición en la que coge más peso; puede romperse"],
+    extra: ["Posición de reposo en la que apaga los motores"],
     fuente: "S19"
   },
   {
@@ -533,6 +580,7 @@ preguntas: [
     linea: "Presión por área. Falla con piezas pesadas o porosas, porque se escapa el aire.",
     chuleta: "F = P x A. Falla: pesadas o porosas",
     opciones: ["F = P x A; falla con piezas pesadas o porosas", "F = P x A; falla con piezas lisas y ligeras", "F = P / A; falla con piezas pesadas o porosas", "F = m x a; falla con piezas lisas y ligeras"],
+    extra: ["F = P + A; falla con piezas pesadas o porosas"],
     fuente: "S19"
   },
   {
@@ -543,6 +591,7 @@ preguntas: [
     linea: "Por ejemplo, una ventosa o una pinza.",
     chuleta: "Herramienta de la punta: ventosa, pinza",
     opciones: ["La herramienta de la punta, como una ventosa", "El motor que mueve la base, como un servo", "El sensor que detecta piezas, como una fotocélula", "El programa que mueve el brazo, como DobotLab"],
+    extra: ["La base fija del brazo, como un soporte"],
     fuente: "S19"
   },
   {
@@ -554,6 +603,7 @@ preguntas: [
     ayuda: ["Ejemplo de clase", "150 + 120 = 270 mm."],
     chuleta: "L1 + L2",
     opciones: ["La suma de los dos eslabones", "La resta de los dos eslabones", "El producto de los dos eslabones", "La longitud del eslabón mayor"],
+    extra: ["El doble del eslabón más largo"],
     fuente: "S19"
   },
   {
@@ -564,6 +614,7 @@ preguntas: [
     ayuda: ["La trampa", "Online no significa con internet. La ventaja de offline es que no paras el robot."],
     chuleta: "Online: con el robot. Offline: sin él",
     opciones: ["Online usa el robot conectado; offline se hace sin él", "Online necesita internet; offline funciona sin red", "Online se hace con bloques; offline, con Python", "Online mueve el brazo; offline mueve la cinta"],
+    extra: ["Online usa Python; offline usa bloques"],
     fuente: "S19"
   },
   {
@@ -574,6 +625,7 @@ preguntas: [
     ayuda: ["Truco", "J de joint (articulación) y L de línea."],
     chuleta: "MoveJ: rápido. MoveL: línea recta",
     opciones: ["MoveJ mueve los ejes y es rápido; MoveL va en línea recta", "MoveJ va en línea recta; MoveL mueve los ejes y es rápido", "MoveJ mueve solo la base; MoveL mueve solo la pinza", "MoveJ es para el simulador; MoveL, para el robot real"],
+    extra: ["MoveJ va en línea recta y es lento; MoveL mueve los ejes"],
     fuente: "S23-24"
   },
   {
@@ -584,6 +636,7 @@ preguntas: [
     linea: "Siempre pasa por un punto seguro, por encima de la pieza.",
     chuleta: "Bajar, aspirar, subir, mover, soltar",
     opciones: ["Se coloca encima, baja, aspira, sube, se mueve y suelta", "Aprieta la pieza con dos dedos, la arrastra y la suelta", "Empuja la pieza por la cinta hasta el punto de destino", "Baja, expulsa aire, sube, se mueve y aspira al llegar"],
+    extra: ["Baja, aspira, sube, suelta y se mueve"],
     fuente: "S23-24"
   },
   {
@@ -594,6 +647,7 @@ preguntas: [
     linea: "Se programa con dos bucles, uno dentro de otro, que repiten el pick & place.",
     chuleta: "Filas y columnas, con bucles anidados",
     opciones: ["Colocar piezas en cuadrícula, con bucles", "Clasificar piezas por color, con un sensor", "Dibujar una figura, uniendo puntos seguidos", "Mover una sola pieza, con un único MoveL"],
+    extra: ["Embalar piezas en cajas, con un sensor"],
     fuente: "S23-24"
   },
   {
@@ -605,6 +659,7 @@ preguntas: [
     ayuda: ["Ejemplo de clase", "El 90 % de los errores salen sin tocar el robot."],
     chuleta: "Fallar sin romper nada",
     opciones: ["Para detectar errores sin riesgo para nadie ni para el robot", "Porque el robot real solo acepta archivos del simulador", "Para que el robot real se mueva después más rápido", "Porque el simulador corrige solo los errores del script"],
+    extra: ["Porque el simulador es el único que guarda el script"],
     fuente: "S23-24"
   },
   {
@@ -614,6 +669,7 @@ preguntas: [
     partes: [["1", "Describir los datos"], ["2", "Ajustar los tipos"], ["3", "Tratar los ausentes"], ["4", "Tratar los atípicos"], ["5", "Buscar correlaciones"]],
     chuleta: "Describir, tipos, ausentes, atípicos, correlación",
     opciones: ["Describir, tratar ausentes y atípicos, y correlacionar", "Entrenar el modelo, validarlo, probarlo y desplegarlo", "Elegir el algoritmo, los hiperparámetros y la métrica", "Diseñar la base de datos, cargarla y hacer copias"],
+    extra: ["Explicar las predicciones del modelo y mostrar sus métricas"],
     fuente: "S15"
   },
   {
@@ -625,6 +681,7 @@ preguntas: [
     chuleta: "Eliminar, imputar o predecir",
     enunciadoTest: "¿Cuál de estas técnicas sirve para manejar los valores faltantes?",
     opciones: ["Imputarlos con la media, la mediana o la moda", "Escalarlos con StandardScaler antes de entrenar", "Agruparlos con K-Means en un cluster aparte", "Duplicar las filas en las que aparecen"],
+    extra: ["Normalizarlos con MinMaxScaler"],
     fuente: "S15-16"
   },
   {
@@ -636,6 +693,7 @@ preguntas: [
     ayuda: ["Truco", "Es atípico si baja de Q1 - 1,5 IQR o pasa de Q3 + 1,5 IQR."],
     chuleta: "Muy alejado del resto: boxplot o IQR",
     opciones: ["Un valor muy alejado del resto; se ve en un boxplot", "Un valor que falta; se ve con la función isna()", "Un valor repetido; se ve con la función duplicated()", "El valor más frecuente; se ve en un histograma"],
+    extra: ["Un valor que se repite mucho; se ve con value_counts()"],
     fuente: "S15-16"
   },
   {
@@ -646,6 +704,7 @@ preguntas: [
     chuleta: "1: histograma. 2: dispersión. 3 o más: mapa de calor",
     enunciadoTest: "¿Qué gráfico es propio de cada tipo de análisis?",
     opciones: ["Univariante: histograma. Bivariante: dispersión", "Univariante: dispersión. Bivariante: histograma", "Univariante: mapa de calor. Multivariante: boxplot", "Bivariante: histograma. Multivariante: boxplot"],
+    extra: ["Multivariante: histograma. Univariante: mapa de calor"],
     fuente: "S15"
   },
   {
@@ -656,6 +715,7 @@ preguntas: [
     ayuda: ["Truco", "Nominal: color. Ordinal: talla S, M, L. Discreto: hijos. Continuo: altura."],
     chuleta: "Cualitativos (nominal, ordinal) y cuantitativos (discreto, continuo)",
     opciones: ["Cualitativos (nominal y ordinal) y cuantitativos (discreto y continuo)", "Cualitativos (discreto y continuo) y cuantitativos (nominal y ordinal)", "Estructurados (tablas y listas) y no estructurados (texto y audio)", "Supervisados (con etiqueta) y no supervisados (sin etiqueta)"],
+    extra: ["Numéricos (nominal y ordinal) y de texto (discreto y continuo)"],
     fuente: "S13"
   },
   {
@@ -667,6 +727,7 @@ preguntas: [
     chuleta: "Histograma, boxplot, dispersión y barras",
     enunciadoTest: "¿Qué grupo está formado solo por gráficos de un EDA?",
     opciones: ["Histograma, boxplot, dispersión y barras", "Media, mediana, moda y desviación típica", "pandas, NumPy, Seaborn y Matplotlib", "Pipeline, KFold, GridSearch y scaler"],
+    extra: ["Histograma, media, boxplot y mediana"],
     fuente: "S13"
   },
   {
@@ -677,6 +738,7 @@ preguntas: [
     ayuda: ["Ejemplo de clase", "La misma tarea: Polars 8 segundos, pandas 207. Está hecho en Rust y usa todos los núcleos."],
     chuleta: "Polars: rápido. pandas: más extendido",
     opciones: ["Polars es más rápido; pandas está más extendido", "pandas es más rápido; Polars está más extendido", "Polars solo lee CSV; pandas lee cualquier formato", "pandas está hecho en Rust; Polars, en Python"],
+    extra: ["pandas procesa en paralelo; Polars, en un solo hilo"],
     fuente: "S10"
   },
   {
@@ -687,6 +749,7 @@ preguntas: [
     linea: "CSV, Excel, JSON, SQL, API REST y web scraping.",
     chuleta: "Ficheros, bases de datos, API y scraping",
     opciones: ["Ficheros, bases de datos, API y web scraping", "Histogramas, boxplots y mapas de calor", "Modelos entrenados, pipelines y métricas", "Encuestas en papel, libros y fotografías"],
+    extra: ["Gráficos, informes, modelos y resúmenes"],
     fuente: "S10"
   },
   {
@@ -697,6 +760,7 @@ preguntas: [
     linea: "También Bokeh y Altair.",
     chuleta: "Matplotlib, Seaborn y Plotly",
     opciones: ["Matplotlib, Seaborn y Plotly", "NumPy, Polars y SciPy", "Flask, FastAPI y Streamlit", "scikit-learn, PyCaret y joblib"],
+    extra: ["pandas, Polars y NumPy"],
     fuente: "S13"
   },
   {
@@ -708,6 +772,7 @@ preguntas: [
     ayuda: ["La trampa", "Los tipos y los nulos se ven con df.info()."],
     chuleta: "Resumen: media, desviación, mínimo, cuartiles, máximo",
     opciones: ["Media, desviación, mínimo, máximo y cuartiles", "Los tipos de datos y la memoria que ocupan", "Las primeras cinco filas de la tabla", "El número de nulos y de duplicados"],
+    extra: ["Los valores únicos de cada columna y su frecuencia"],
     fuente: "S8"
   },
   {
@@ -719,6 +784,7 @@ preguntas: [
     chuleta: "Pearson: lineal. Spearman: por orden",
     enunciadoTest: "¿Qué diferencia hay entre la correlación de Pearson y la de Spearman?",
     opciones: ["Pearson mide relación lineal; Spearman, por orden (rangos)", "Pearson mide relación por orden (rangos); Spearman, lineal", "Pearson va de 0 a 1; Spearman va de -1 a 1", "Pearson sirve para textos; Spearman, para números"],
+    extra: ["Pearson solo sirve para variables categóricas; Spearman, para continuas"],
     fuente: "S15"
   },
   {
@@ -728,6 +794,7 @@ preguntas: [
     partes: [["Detectar", "df.duplicated()"], ["Quitar", "df.drop_duplicates()"]],
     chuleta: "duplicated() y drop_duplicates()",
     opciones: ["duplicated() los detecta y drop_duplicates() los quita", "isna() los detecta y dropna() los quita de la tabla", "describe() los detecta y fillna() los quita", "unique() los detecta y sort_values() los quita"],
+    extra: ["duplicated() los quita y drop_duplicates() los detecta"],
     fuente: "S8"
   },
   {
@@ -738,6 +805,7 @@ preguntas: [
     ayuda: ["Truco", "Datos + reglas = respuestas. En ML, datos + respuestas = reglas."],
     chuleta: "Tradicional: escribes reglas. ML: las aprende",
     opciones: ["En una escribes las reglas; en ML se aprenden de los datos", "En una se aprenden de los datos; en ML escribes las reglas", "Una usa bases de datos; el ML trabaja sin datos", "Una puede fallar; el ML acierta siempre"],
+    extra: ["En una se usan datos; en ML se usan solo reglas"],
     fuente: "ML1"
   },
   {
@@ -748,6 +816,7 @@ preguntas: [
     linea: "Datos con etiqueta, para predecir una categoría (clasificación) o un número (regresión).",
     chuleta: "Aprende con la respuesta delante",
     opciones: ["Aprende de datos con la respuesta ya conocida", "Busca grupos en datos que no tienen etiqueta", "Aprende por premios y castigos, probando", "Reduce el número de variables de los datos"],
+    extra: ["Aprende de sus propios errores sin ningún dato previo"],
     fuente: "ML1"
   },
   {
@@ -759,6 +828,7 @@ preguntas: [
     ayuda: ["Ejemplo de clase", "Quien memoriza exámenes antiguos saca un 10 si se repiten y suspende si cambian."],
     chuleta: "Acertar con datos nuevos",
     opciones: ["Que acierta con datos que no ha visto", "Que acierta con todos los datos de train", "Que sirve para cualquier tipo de problema", "Que se entrena con muchísimos datos"],
+    extra: ["Que tiene muy pocos errores al entrenar"],
     fuente: "ML1"
   },
   {
@@ -770,6 +840,7 @@ preguntas: [
     ayuda: ["Truco", "Primero divide, después escala."],
     chuleta: "Se cuela información de test: divide antes de escalar",
     opciones: ["Se cuela información de test: la media y la desviación la incluyen", "Se pierden datos al escalar: el conjunto de test queda vacío", "Se filtran datos personales: el escalador los deja visibles", "Se repiten filas al escalar: el modelo memoriza el train"],
+    extra: ["Se pierden valores: la media se calcula con datos que faltan"],
     fuente: "ML2"
   },
   {
@@ -780,6 +851,7 @@ preguntas: [
     linea: "Une preprocesado y modelo: cada paso aprende solo de train.",
     chuleta: "Evita el data leakage",
     opciones: ["Une preprocesado y modelo, y evita el data leakage", "Prueba varios algoritmos y elige el mejor", "Aumenta la cantidad de datos de entrenamiento", "Publica el modelo en internet como una API"],
+    extra: ["Reduce el número de variables antes de entrenar"],
     fuente: "ML2"
   },
   {
@@ -790,6 +862,7 @@ preguntas: [
     linea: "Entrenas con el resto y al final haces la media.",
     chuleta: "k rondas, cada una valida con un trozo distinto",
     opciones: ["Dividir en k partes y validar con cada una por turnos", "Entrenar k modelos distintos y quedarse con el mejor", "Elegir las k variables que son más importantes", "Evaluar k veces en test y hacer la media"],
+    extra: ["Dividir en k partes, entrenar con una y probar con las demás"],
     fuente: "ML2"
   },
   {
@@ -800,6 +873,7 @@ preguntas: [
     ayuda: ["Ejemplo de clase", "Con errores de 10, 10 y 30: MAE 16,7 y RMSE 19,1."],
     chuleta: "RMSE castiga los errores grandes",
     opciones: ["RMSE penaliza más los errores grandes", "MAE penaliza más los errores grandes", "RMSE no usa las unidades del target", "MAE siempre es mayor que RMSE"],
+    extra: ["RMSE no se ve afectado por los valores atípicos"],
     fuente: "ML3"
   },
   {
@@ -811,6 +885,7 @@ preguntas: [
     ayuda: ["Truco", "1 es perfecto, 0 es como la media y negativo es peor que la media."],
     chuleta: "Igual que predecir la media",
     opciones: ["Que no mejora a predecir siempre la media", "Que predice a la perfección todos los casos", "Que falla el cien por cien de las veces", "Que el error de entrenamiento es cero"],
+    extra: ["Que el modelo acierta la mitad de los casos"],
     fuente: "ML3"
   },
   {
@@ -822,6 +897,7 @@ preguntas: [
     ayuda: ["La trampa", "Si falla en los dos, es underfitting."],
     chuleta: "Sobreajuste (overfitting)",
     opciones: ["Tiene sobreajuste (overfitting)", "Tiene subajuste (underfitting)", "Está bien entrenado y generaliza", "Le faltan variables y datos de test"],
+    extra: ["Tiene buen ajuste: en validación siempre sale peor"],
     fuente: "ML3"
   },
   {
@@ -832,6 +908,7 @@ preguntas: [
     linea: "No detecta ni un solo positivo: su recall es 0.",
     chuleta: "95 %, pero recall 0: malo",
     opciones: ["Un 95 %; es malo, no detecta ningún positivo", "Un 95 %; es bueno, acierta casi siempre", "Un 50 %; es malo, equivale a tirar una moneda", "Un 5 %; es malo, falla casi siempre"],
+    extra: ["Un 100 %; es perfecto, no comete errores"],
     fuente: "ML4"
   },
   {
@@ -843,6 +920,7 @@ preguntas: [
     ayuda: ["Ejemplo de clase", "Un cáncer sin detectar."],
     chuleta: "De los positivos reales, cuántos detecta",
     opciones: ["De los positivos reales, cuántos detecta", "De los que marca positivos, cuántos lo son", "Del total de casos, cuántos acierta", "De los negativos reales, cuántos detecta"],
+    extra: ["De los negativos que marca, cuántos lo son"],
     fuente: "ML4"
   },
   {
@@ -853,6 +931,7 @@ preguntas: [
     ayuda: ["Truco", "Bajas el listón: entran más, pero se cuelan más."],
     chuleta: "Sube el recall, baja la precisión",
     opciones: ["Sube el recall y baja la precisión", "Baja el recall y sube la precisión", "Suben el recall y la precisión", "Bajan el recall y la precisión"],
+    extra: ["No cambia ninguna de las dos métricas"],
     fuente: "ML4"
   },
   {
@@ -863,6 +942,7 @@ preguntas: [
     linea: "Pones K centros, asignas los puntos, mueves cada centro a la media y repites.",
     chuleta: "Cada punto a su centro más cercano, y repetir",
     opciones: ["Asigna puntos al centro más cercano, lo recalcula y repite", "Une los dos puntos más cercanos hasta formar un árbol", "Busca zonas con muchos puntos y marca el resto como ruido", "Dibuja la frontera que mejor separa las dos clases"],
+    extra: ["Entrena un árbol que separa los puntos con preguntas de sí o no"],
     fuente: "ML5"
   },
   {
@@ -874,6 +954,7 @@ preguntas: [
     ayuda: ["Truco", "1: bien separados. 0: mezclados. Negativo: en el grupo equivocado."],
     chuleta: "Los grupos se solapan",
     opciones: ["Que los grupos se solapan", "Que los grupos están muy separados", "Que todos los puntos son ruido", "Que el número de grupos es perfecto"],
+    extra: ["Que los grupos están perfectamente definidos"],
     fuente: "ML5"
   },
   {
@@ -885,6 +966,7 @@ preguntas: [
     ayuda: ["La trampa", "Sí tiene parámetros: eps y min_samples."],
     chuleta: "Sin fijar K, y detecta el ruido",
     opciones: ["No hay que fijar K y detecta el ruido", "Es más rápido y no tiene parámetros", "Da probabilidades y usa etiquetas", "Obtiene grupos redondos del mismo tamaño"],
+    extra: ["Funciona mejor con grupos esféricos de igual tamaño"],
     fuente: "ML5"
   },
   {
@@ -896,6 +978,7 @@ preguntas: [
     ayuda: ["La trampa", "No elige variables: las combina."],
     chuleta: "Resume muchas variables en pocas",
     opciones: ["Crea pocas variables nuevas que guardan casi toda la varianza", "Elige las mejores variables originales y elimina las demás", "Agrupa en clusters las filas que más se parecen", "Predice una variable a partir de todas las demás"],
+    extra: ["Elimina las filas con valores atípicos del conjunto"],
     fuente: "ML6"
   },
   {
@@ -907,6 +990,7 @@ preguntas: [
     ayuda: ["Ejemplo de clase", "En Breast Cancer, el primer componente explica el 98 % sin escalar y el 44 % escalando."],
     chuleta: "Que no mande la de números grandes",
     opciones: ["Para que no domine la variable de números más grandes", "Para que el modelo entrenado ocupe menos memoria", "Para rellenar los valores nulos con la media", "Para convertir las variables de texto en números"],
+    extra: ["Para convertir las variables de texto en números"],
     fuente: "ML6"
   },
   {
@@ -917,6 +1001,7 @@ preguntas: [
     linea: "Corta los datos al azar: una anomalía se queda sola enseguida.",
     chuleta: "Lo raro se aísla con pocos cortes",
     opciones: ["Las anomalías se aíslan con pocos cortes al azar", "Las anomalías están siempre lejos de la media", "Las anomalías forman un cluster propio y denso", "Las anomalías se aprenden de ejemplos etiquetados"],
+    extra: ["Las anomalías se detectan por su correlación con el target"],
     fuente: "ML6"
   },
   {
@@ -928,6 +1013,7 @@ preguntas: [
     ayuda: ["La trampa", "Si guardas solo el modelo, los datos nuevos entran sin escalar y falla sin avisar."],
     chuleta: "El Pipeline completo",
     opciones: ["El Pipeline completo: preprocesado y modelo", "Solo el modelo ya entrenado, sin preprocesado", "Los datos de entrenamiento y los de test", "El cuaderno con el código y las gráficas"],
+    extra: ["Solo los hiperparámetros del modelo entrenado"],
     fuente: "ML7"
   },
   {
@@ -939,6 +1025,7 @@ preguntas: [
     ayuda: ["La trampa", "404: no existe. 500: falla el servidor."],
     chuleta: "Error 422",
     opciones: ["Devuelve un error 422 sin ejecutar el modelo", "Devuelve un error 500 y se cae el servidor", "Ajusta el valor al rango y hace la predicción", "Hace la predicción y añade un aviso"],
+    extra: ["Devuelve un error 404 porque no encuentra la ruta"],
     fuente: "ML7"
   },
   {
@@ -949,6 +1036,7 @@ preguntas: [
     ayuda: ["Truco", "Como la clase y el objeto: de una imagen salen muchos contenedores."],
     chuleta: "Imagen: plantilla. Contenedor: en marcha",
     opciones: ["La imagen es la plantilla; el contenedor, esa imagen en marcha", "El contenedor es la plantilla; la imagen, ese contenedor en marcha", "La imagen es una captura de pantalla; el contenedor, un disco", "La imagen está en la nube; el contenedor, en tu ordenador"],
+    extra: ["La imagen guarda los datos; el contenedor, el código"],
     fuente: "ML7"
   },
   {
@@ -959,6 +1047,7 @@ preguntas: [
     linea: "Si la eliges después, acabas escogiendo la que te favorece.",
     chuleta: "Al principio, antes de modelar",
     opciones: ["Al principio, antes de entrenar ningún modelo", "Al final, después de ver el resultado en test", "Durante el despliegue, con usuarios reales", "Cuando el primer modelo da malos resultados"],
+    extra: ["Cuando ya se ha elegido el algoritmo"],
     fuente: "ML8"
   },
   {
@@ -969,6 +1058,7 @@ preguntas: [
     linea: "Al final. Para comparar modelos está la validación cruzada.",
     chuleta: "Una sola, al final",
     opciones: ["Una, al final del proyecto", "Una por cada modelo probado", "Cinco, una por cada pliegue", "Todas las que hagan falta"],
+    extra: ["Dos, antes y después de ajustar los hiperparámetros"],
     fuente: "ML8"
   },
   {
@@ -976,9 +1066,11 @@ preguntas: [
     pregunta: "En PyCaret, ¿qué hace la función setup()?",
     tema: "setup()",
     titular: "Prepara los datos y el experimento",
-    linea: "Separa train y test y configura el preprocesado. Es siempre lo primero.",
+    linea: "Separa train y test, detecta tipos, imputa, codifica y escala. Monta el Pipeline. Es lo primero y obligatorio.",
+    ayuda: ["Ojo", "No limpia por ti: un 0 imposible o un número guardado como texto lo arreglas tú antes."],
     chuleta: "Prepara los datos y el experimento",
     opciones: ["Prepara el experimento: divide y preprocesa los datos", "Entrena todos los modelos y los ordena por métrica", "Guarda en un fichero el modelo ya entrenado", "Instala PyCaret con todas sus dependencias"],
+    extra: ["Dibuja los gráficos de evaluación del modelo"],
     fuente: "ML9"
   },
   {
@@ -986,10 +1078,11 @@ preguntas: [
     pregunta: "¿Qué hace compare_models()?",
     tema: "compare_models()",
     titular: "Entrena muchos modelos y los ordena",
-    linea: "Con validación cruzada, y te devuelve el mejor.",
-    ayuda: ["La trampa", "Afinar un modelo concreto es tune_model()."],
+    linea: "Con validación cruzada y los hiperparámetros por defecto. Te devuelve el mejor ya entrenado.",
+    ayuda: ["La trampa", "No ajusta hiperparámetros: un modelo puede quedar mal solo por su configuración inicial. Eso es tune_model()."],
     chuleta: "Entrena muchos y los ordena",
     opciones: ["Entrena varios modelos y los ordena por métrica", "Ajusta los hiperparámetros de un solo modelo", "Divide los datos en train y test para empezar", "Compara los datos de train con los de test"],
+    extra: ["Predice sobre datos nuevos con el mejor modelo"],
     fuente: "ML9"
   },
   {
@@ -997,9 +1090,10 @@ preguntas: [
     pregunta: "¿Cuál es un inconveniente de usar una librería low-code como PyCaret?",
     tema: "Pega de PyCaret",
     titular: "Pierdes control",
-    linea: "Decide muchas cosas por ti y no ves cómo las hace.",
+    linea: "Oculta el detalle: es rápido, pero no ves cómo decide. Y para desplegar hay que instalar PyCaret (Python 3.11 como máximo).",
     chuleta: "Menos control: caja negra",
     opciones: ["Menos control: muchas decisiones quedan ocultas", "Más código: hay que escribirlo todo a mano", "Menos modelos: solo sirve para la regresión", "Más tiempo: obliga a probarlos uno a uno"],
+    extra: ["Peor precisión: sus modelos son menos fiables que los de scikit-learn"],
     fuente: "ML9"
   },
   {
@@ -1010,6 +1104,7 @@ preguntas: [
     linea: "Mejorar la autonomía comunicativa de personas con trastornos del habla, usando IA.",
     chuleta: "Autonomía comunicativa con trastornos del habla",
     opciones: ["Mejorar la autonomía de personas con trastornos del habla", "Traducir conversaciones entre varios idiomas a la vez", "Diagnosticar enfermedades a partir de la voz", "Crear voces artificiales para vídeos y juegos"],
+    extra: ["Detectar si una persona miente al hablar"],
     fuente: "Lara"
   },
   {
@@ -1020,17 +1115,19 @@ preguntas: [
     linea: "Personas con dificultades del habla graban frases, y con ellas se entrena el modelo.",
     chuleta: "Recoger voces para entrenar el modelo",
     opciones: ["Grabar voces con las que entrenar el modelo", "Transcribir conversaciones en tiempo real", "Corregir la pronunciación con ejercicios", "Poner en contacto a pacientes y logopedas"],
+    extra: ["Medir el nivel de ruido de la sala donde se graba"],
     fuente: "Lara"
   },
   {
     n: 94,
     pregunta: "En la aplicación de captura de audios, ¿en qué momento se usa la IA?",
     tema: "IA en la captura",
-    titular: "En ninguno",
-    linea: "La app solo graba y guarda. La IA llega después, al entrenar y usar el modelo.",
-    aviso: "Por confirmar con el profesor: los documentos públicos de LARA no mencionan IA en la captura.",
-    chuleta: "En ninguno: la IA viene después",
-    opciones: ["En ninguno: la IA se usa después, con el modelo", "Al grabar, para limpiar el ruido del audio", "Al registrarse, para detectar la patología", "Al terminar, para corregir la frase grabada"],
+    titular: "Después de grabar",
+    linea: "La app solo graba y guarda. La IA actúa después: el modelo (Whisper afinado) transcribe el audio.",
+    aviso: "Por confirmar con el profesor: si la app transcribe al momento o después, en el servidor.",
+    chuleta: "Después de grabar: el modelo transcribe",
+    opciones: ["Después de grabar: el modelo transcribe el audio", "Al grabar, para limpiar el ruido del audio", "Al registrarse, para detectar la patología", "Al terminar, para corregir la frase grabada"],
+    extra: ["Al guardar, para borrar los datos personales"],
     fuente: "Lara"
   },
   {
@@ -1041,6 +1138,7 @@ preguntas: [
     linea: "Recibe el audio y devuelve el mensaje en texto o en voz.",
     chuleta: "Entiende el habla con dificultad y la corrige",
     opciones: ["Convierte el habla con dificultad en un mensaje claro", "Detecta qué enfermedad tiene la persona que habla", "Enseña a pronunciar mejor con ejercicios guiados", "Traduce el mensaje de la persona a otro idioma"],
+    extra: ["Convierte texto escrito en voz sintética"],
     fuente: "Lara"
   },
   {
@@ -1052,6 +1150,7 @@ preguntas: [
     ayuda: ["Ejemplo de clase", "En la tarea se parte de openai/whisper-base."],
     chuleta: "Whisper",
     opciones: ["Whisper", "BERT", "Stable Diffusion", "Opus-MT"],
+    extra: ["T5"],
     fuente: "Lara"
   },
   {
@@ -1063,6 +1162,7 @@ preguntas: [
     chuleta: "Grabar, limpiar, entrenar o evaluar",
     enunciadoTest: "¿Cuál de estas acciones forma parte del procedimiento de LARA?",
     opciones: ["Limpiar los audios y crear el dataset", "Grabar a personas sin que lo sepan", "Comprar voces generadas por ordenador", "Entrenar el modelo solo con textos"],
+    extra: ["Publicar los audios con el nombre de cada persona"],
     fuente: "Lara"
   },
   {
@@ -1073,6 +1173,7 @@ preguntas: [
     linea: "Es el lema del proyecto.",
     chuleta: "Comunicarse es un derecho, no un privilegio",
     opciones: ["Comunicarse es un derecho, no un privilegio", "La tecnología acabará sustituyendo a la voz", "Cuantos más datos se tengan, mejor será todo", "Hablar bien es cuestión de mucha práctica"],
+    extra: ["Cuanto más rápido se transcribe, mejor se comunica"],
     fuente: "Lara"
   },
   {
@@ -1084,6 +1185,7 @@ preguntas: [
     ayuda: ["La trampa", "Es un error: cuanto más bajo, mejor."],
     chuleta: "WER: error por palabra, cuanto menos mejor",
     opciones: ["WER, la tasa de error por palabra", "RMSE, la raíz del error cuadrático", "Silhouette, la separación de grupos", "R2, la varianza explicada"],
+    extra: ["Accuracy, el porcentaje de aciertos"],
     fuente: "Lara"
   },
   {
@@ -1092,9 +1194,9 @@ preguntas: [
     tema: "Donar la voz",
     titular: "Un consentimiento informado",
     linea: "Lo firman antes de grabar, y sus datos se tratan según el RGPD, sin identificarlas.",
-    aviso: "El consentimiento y el RGPD están confirmados. Los detalles de cómo se protegen no vienen en el material.",
     chuleta: "Consentimiento + RGPD",
     opciones: ["Una hoja de consentimiento; se tratan según el RGPD", "Nada: la voz no se considera un dato personal", "Un contrato laboral; pasan a ser de dominio público", "Una cuota anual; se venden a otras empresas"],
+    extra: ["Solo un aviso legal en la web; los datos son anónimos por ley"],
     fuente: "Lara"
   },
   {
@@ -1106,6 +1208,7 @@ preguntas: [
     ayuda: ["Truco", "Libre, específico, informado e inequívoco."],
     chuleta: "No vale: falta una acción clara",
     opciones: ["No: falta una acción afirmativa y clara", "Sí: quien sigue navegando está aceptando", "Sí, siempre que el aviso se vea bien", "No, salvo que la página sea pública"],
+    extra: ["Sí, siempre que haya una casilla ya marcada"],
     fuente: "RGPD, art. 4.11"
   },
   {
@@ -1113,10 +1216,10 @@ preguntas: [
     pregunta: "¿En qué condiciones está permitido identificar a una persona mediante una cámara de videovigilancia?",
     tema: "Identificar con cámaras",
     titular: "Solo en casos graves y con un juez",
-    linea: "Grabar por seguridad con cartel se puede. Identificar caras en directo, solo la policía: víctimas, atentados o delitos graves.",
-    aviso: "Pregunta ambigua. Si habla solo de videovigilancia normal: por seguridad, con cartel y borrando en un mes como máximo.",
+    linea: "Identificar caras en directo solo lo hace la policía: víctimas, atentados o delitos graves, con autorización judicial.",
     chuleta: "Excepcional: caso grave, policía y juez",
     opciones: ["De forma excepcional, en casos graves y con un juez", "Siempre que haya un cartel que avise de la cámara", "Cuando lo decida el dueño del establecimiento", "En ningún caso, está prohibido sin excepciones"],
+    extra: ["Siempre que lo autorice la empresa de seguridad"],
     fuente: "AI Act, art. 5 y RGPD"
   },
   {
@@ -1127,6 +1230,7 @@ preguntas: [
     linea: "Desde agosto de 2024. Lo prohibido se aplica desde febrero de 2025; el alto riesgo, desde diciembre de 2027.",
     chuleta: "Sí (agosto 2024), pero se aplica por fases",
     opciones: ["Sí está en vigor, pero se aplica por fases", "Sí está en vigor y ya se aplica por completo", "No ha entrado en vigor, está en debate", "No ha entrado en vigor, empieza en 2030"],
+    extra: ["Sí está en vigor, pero solo afecta a empresas de fuera de la UE"],
     fuente: "AI Act, 2024/1689"
   },
   {
@@ -1139,6 +1243,7 @@ preguntas: [
     chuleta: "Salud, religión, orientación sexual",
     enunciadoTest: "¿Qué grupo tiene solo datos de categoría especial según el RGPD?",
     opciones: ["Salud, religión y orientación sexual", "Nombre, DNI y número de teléfono", "Cuenta bancaria, sueldo y dirección", "Correo electrónico, edad y matrícula"],
+    extra: ["Nombre, salud y teléfono"],
     fuente: "RGPD, art. 9"
   },
   {
@@ -1149,6 +1254,7 @@ preguntas: [
     linea: "Permite identificar al titular de forma indirecta.",
     chuleta: "Sí: lleva hasta el titular",
     opciones: ["Sí: permite llegar hasta el titular", "No: identifica a un coche, no a una persona", "No: cualquiera puede verla por la calle", "Solo si el coche es de una empresa"],
+    extra: ["No: solo se protegen el nombre y el DNI"],
     fuente: "RGPD, art. 4.1"
   },
   {
@@ -1159,6 +1265,7 @@ preguntas: [
     linea: "Entrar sin permiso en un sistema ajeno lo es, aunque te lo mande tu jefe.",
     chuleta: "No: es delito aunque lo mande el jefe",
     opciones: ["No: es delito aunque lo ordene un superior", "Sí: la responsabilidad es de quien lo ordena", "Sí, siempre que no se copie ningún dato", "No, salvo que la orden sea por escrito"],
+    extra: ["Sí: obedecer a un superior exime de responsabilidad"],
     fuente: "Código Penal, art. 197 bis"
   },
   {
@@ -1170,6 +1277,7 @@ preguntas: [
     chuleta: "Puntuación social, manipular, emociones en el trabajo",
     enunciadoTest: "¿Cuál de estos usos de la IA está prohibido en la Unión Europea?",
     opciones: ["Puntuar socialmente a los ciudadanos", "Filtrar el correo no deseado", "Atender a clientes con un chatbot", "Ayudar a seleccionar personal"],
+    extra: ["Recomendar series a un usuario"],
     fuente: "AI Act, art. 5"
   },
   {
@@ -1181,6 +1289,7 @@ preguntas: [
     chuleta: "Huella, cara y voz",
     enunciadoTest: "¿Qué grupo contiene solo datos biométricos?",
     opciones: ["Huella dactilar, rostro e iris", "Nombre, apellidos, DNI y firma", "Peso, altura, edad y sexo", "Contraseña, PIN y patrón"],
+    extra: ["Huella dactilar, contraseña y rostro"],
     fuente: "RGPD, art. 4.14"
   },
   {
@@ -1191,6 +1300,7 @@ preguntas: [
     linea: "Es la responsable del tratamiento y debe proteger los datos.",
     chuleta: "Responde la empresa",
     opciones: ["La empresa, como responsable del tratamiento", "El desarrollador, porque cometió el fallo", "Nadie, porque fue un descuido sin intención", "La agencia que protege los datos personales"],
+    extra: ["El trabajador que descubrió el fallo"],
     fuente: "RGPD, art. 4.7 y 32"
   },
   {
@@ -1202,6 +1312,7 @@ preguntas: [
     chuleta: "Contraseñas únicas y doble factor",
     enunciadoTest: "¿Cuál de estas es una buena práctica de seguridad?",
     opciones: ["Usar contraseñas únicas y doble factor", "Usar la misma contraseña para todo", "Conectarse a cualquier wifi abierta", "Posponer siempre las actualizaciones"],
+    extra: ["Guardar las contraseñas en un archivo de texto"],
     fuente: "Privacidad"
   },
   {
@@ -1213,6 +1324,7 @@ preguntas: [
     ayuda: ["La trampa", "Estados Unidos no tiene una ley federal general."],
     chuleta: "Unión Europea (RGPD)",
     opciones: ["La Unión Europea, con el RGPD", "Estados Unidos, con su ley federal", "China, con su ley de datos", "Las tres, con normas equivalentes"],
+    extra: ["Ninguna: ninguna tiene regulación"],
     fuente: "RGPD, art. 83"
   },
   {
@@ -1225,6 +1337,7 @@ preguntas: [
     chuleta: "Acceso, rectificación, supresión, oposición",
     enunciadoTest: "¿Qué grupo recoge derechos del RGPD?",
     opciones: ["Acceso, rectificación, supresión y oposición", "Lectura, escritura, ejecución y borrado", "Registro, copia, cifrado y auditoría", "Compra, venta, alquiler y cesión de los datos"],
+    extra: ["Voto, matrimonio, propiedad y herencia"],
     fuente: "RGPD, art. 15 a 22"
   }
 ]
