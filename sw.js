@@ -1,6 +1,6 @@
 // Guarda la web en el dispositivo para usarla sin conexion.
 // Si cambias algun archivo, sube el numero de VERSION para que se actualice.
-const VERSION = 'cuestionarios-v2';
+const VERSION = 'cuestionarios-v3';
 const ARCHIVOS = [
   './', 'index.html', 'cuestionario-1.html', 'manifest.webmanifest',
   '_base/estilo.css', '_base/motor.js', '_base/icono-192.png', '_base/icono-512.png',

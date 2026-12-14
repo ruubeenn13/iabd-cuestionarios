@@ -1,7 +1,7 @@
 // Motor común de todos los cuestionarios. Los datos llegan en window.CUESTIONARIO (carpeta datos/).
 {
 const C=window.CUESTIONARIO,EX=C.examen,B=C.bloques,P=C.parejas;
-const D=C.preguntas.map(p=>({n:p.n,q:p.pregunta,k:p.tema,c:p.chuleta,b:p.titular,l:p.linea,d:p.partes,x:p.ayuda,t:p.enunciadoTest,o:p.opciones,e:p.extra||[],w:p.explicacion,f:p.fuente,z:p.aviso}));
+const D=C.preguntas.map(p=>({n:p.n,q:p.pregunta,k:p.tema,c:p.chuleta,det:p.detalle,b:p.titular,l:p.linea,d:p.partes,x:p.ayuda,t:p.enunciadoTest,o:p.opciones,e:p.extra||[],w:p.explicacion,f:p.fuente,z:p.aviso}));
 const $=i=>document.getElementById(i),st=$('st'),KEY='iabd-'+C.id;
 document.title=C.titulo+' - IABD';$('titulo').textContent=C.titulo;$('sub').textContent=C.subtitulo;
 const mez=a=>{a=a.slice();for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a};
@@ -67,8 +67,8 @@ examen(){const s=G.sim;
  if(s.fin)return nota(s);
  const n=s.ns[s.i],d=q(n);
  return `<div class="card"><div class="st"><span>Pregunta ${s.i+1} de ${s.ns.length}</span><b id="reloj">${reloj(s)}</b></div><p class="tq">${esc(d.t||d.q)}</p><div class="opts">${s.ord[s.i].map((o,i)=>`<button type="button" data-e="${o}" aria-pressed="${s.r[s.i]===o}" class="${s.r[s.i]===o?'sel':''}"><b>${'ABCD'[i]}</b><span>${esc(s.opts[s.i][o])}</span><span></span></button>`).join('')}</div><div class="navr"><button type="button" data-ir="${s.i-1}" ${s.i?'':'disabled'}>Anterior</button>${s.i<s.ns.length-1?`<button type="button" class="main" data-ir="${s.i+1}">Siguiente</button>`:'<button type="button" class="main" data-fin>Entregar</button>'}</div><div class="num">${s.ns.map((_,i)=>`<button type="button" data-ir="${i}" class="${s.r[i]!=null?'hecha':''}" ${i===s.i?'aria-current="true"':''} aria-label="Ir a la ${i+1}${s.r[i]!=null?', respondida':''}">${i+1}</button>`).join('')}</div>${conf?`<p class="warn"><b>Te faltan ${s.ns.filter((_,i)=>s.r[i]==null).length} por responder.</b></p><div class="row"><button type="button" class="main" data-fin="ya">Entregar así</button><button type="button" data-no>Seguir</button></div>`:s.i<s.ns.length-1?'<div class="row"><button type="button" data-fin>Entregar ya</button></div>':''}</div>`},
-chuleta(){const ls=lista();if(!ls.length)return vacio();let h='';B.forEach(b=>{const fs=ls.filter(n=>n>=b[1]&&n<=b[2]);if(fs.length)h+=`<h2>${esc(b[0])}</h2><div class="cols">${fs.map(n=>{const d=q(n);return `<div class="fila"><i>${n}</i><div><span>${esc(d.k)}</span>${tapada(n)?btnVer(n):`<b>${esc(d.c)}</b>`}</div></div>`}).join('')}</div>`});
- return `<div class="chu"><div class="row noprint"><button type="button" data-print>Imprimir</button></div>${h}</div>`}
+chuleta(){const ls=lista();if(!ls.length)return vacio();let h='';B.forEach(b=>{const fs=ls.filter(n=>n>=b[1]&&n<=b[2]);if(fs.length)h+=`<h2>${esc(b[0])}</h2><div class="cols">${fs.map(n=>{const d=q(n);return `<div class="fila"><div class="cab"><i>${n}</i><span>${esc(d.k)}</span></div><div class="resp"><details class="rc"><summary>Respuesta corta</summary><b>${esc(d.c)}</b></details>${d.det?`<details class="rc"><summary>Respuesta larga</summary><p>${esc(d.det)}</p>${d.z?`<p class="warn"><b>Ojo:</b> ${esc(d.z)}</p>`:''}</details>`:''}</div></div>`}).join('')}</div>`});
+ return `<div class="chu"><div class="row noprint"><button type="button" data-abrir="c">Abrir cortas</button><button type="button" data-abrir="l">Abrir largas</button><button type="button" data-abrir="t">Abrir todas</button><button type="button" data-cerrar>Cerrar todas</button><button type="button" data-print>Imprimir</button></div>${h}</div>`}
 };
 const expl=d=>d.l?(d.b&&d.l.length<50?d.b+'. '+d.l:d.l):d.d.map(p=>p[0]+': '+p[1]).join('. ')+'.';
 const fch=t=>{const d=new Date(t);return d.getDate()+'/'+(d.getMonth()+1)};
@@ -84,7 +84,7 @@ const toc=()=>{const s=G.sim;if(!s||s.fin)return;const t=Date.now();s.tp=s.tp||s
 const fin=()=>{const s=G.sim;toc();s.fin=1;conf=false;s.ns.forEach((n,i)=>{if(s.r[i]!==0)G.rep[n]=2;marca(n,s.r[i]===0,false)});const ok=s.ns.filter((_,i)=>s.r[i]===0).length;G.hist.push({t:Date.now(),ok,tot:s.ns.length,seg:Math.min(Math.round((Date.now()-s.t0)/1000),EX.minutos*60)});G.hist=G.hist.slice(-20)};
 const render=()=>{
  const b=$('blo'),nr=nrep();b.innerHTML=`<option value="t">Todas (${D.length})</option><option value="r">Las que fallo (${nr})</option>`+B.map((x,i)=>`<option value="${i}">${esc(x[0])} (${x[2]-x[1]+1})</option>`).join('');b.value=G.blo;
- b.hidden=G.m==='examen'||G.m==='hoy';$('tapl').hidden=!(G.m==='leer'||G.m==='chuleta');$('rep').textContent=nr?'Por repasar: '+nr:'';
+ b.hidden=G.m==='examen'||G.m==='hoy';$('tapl').hidden=G.m!=='leer';$('rep').textContent=nr?'Por repasar: '+nr:'';
  for(const x of document.querySelectorAll('nav button'))x.setAttribute('aria-pressed',x.dataset.m===G.m);
  document.body.dataset.m=G.m;st.innerHTML=V[G.m]();clearInterval(tick);
  if(G.m==='examen'&&G.sim&&!G.sim.fin)tick=setInterval(()=>{if(Date.now()>G.sim.t0+EX.minutos*60000){fin();render()}else{const r=$('reloj');if(r)r.textContent=reloj(G.sim)}},5000);
@@ -115,6 +115,7 @@ document.addEventListener('click',e=>{const x=e.target.closest('button');if(!x)r
  else if('fin' in k){if(k.fin!=='ya'&&G.sim.r.some(r=>r==null))conf=true;else fin()}
  else if('no' in k)conf=false;
  else if('print' in k){window.print();return}
+ else if('abrir' in k||'cerrar' in k){const t=k.abrir;document.querySelectorAll('details.rc').forEach((x,ix)=>{const largo=x.querySelector('p')!==null;x.open=('abrir' in k)&&(t==='t'||(t==='l'&&largo)||(t==='c'&&!largo))});return}
  else return;
  render();if('m' in k||'fin' in k||'sim' in k||'plan' in k)scrollTo(0,0)});
 document.addEventListener('change',e=>{const t=e.target;if(t.id==='blo'){G.blo=t.value;T=null;vis.clear();render()}else if(t.id==='tap'){vis.clear();render()}else if(t.dataset.rep){if(t.checked)G.rep[t.dataset.rep]=2;else delete G.rep[t.dataset.rep];if(G.blo==='r')render();else{const nr=nrep();$('rep').textContent=nr?'Por repasar: '+nr:'';$('blo').options[1].textContent='Las que fallo ('+nr+')';save()}}});
@@ -123,6 +124,9 @@ document.addEventListener('keydown',e=>{if(e.ctrlKey||e.altKey||e.metaKey||/SELE
  else if(G.m==='test'&&T&&T.cola.length){const i='abcd1234'.indexOf(e.key.toLowerCase());if(i>=0&&e.key.length===1&&T.pick===null)responder(T.ord[i%4]);else if(e.key==='Enter'&&T.pick!==null&&e.target.tagName!=='BUTTON')sigue()}});
 let tx=0,ty=0;st.addEventListener('touchstart',e=>{tx=e.changedTouches[0].clientX;ty=e.changedTouches[0].clientY},{passive:true});
 st.addEventListener('touchend',e=>{if(G.m!=='leer')return;const dx=e.changedTouches[0].clientX-tx,dy=e.changedTouches[0].clientY-ty;if(Math.abs(dx)>60&&Math.abs(dx)>2*Math.abs(dy))mover(dx<0?1:-1)},{passive:true});
+let cerr=[];
+addEventListener('beforeprint',()=>{cerr=cerr.concat([...document.querySelectorAll('details.rc')].filter(x=>!x.open&&!x.querySelector('p')));cerr.forEach(x=>{x.open=true})});
+addEventListener('afterprint',()=>{cerr.forEach(x=>{x.open=false});cerr=[]});
 matchMedia('(prefers-color-scheme:dark)').addEventListener('change',tema);
 tema();render();
 if('serviceWorker' in navigator&&/^https?:$/.test(location.protocol))navigator.serviceWorker.register('sw.js').catch(()=>{});
